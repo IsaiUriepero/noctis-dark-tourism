@@ -1,0 +1,109 @@
+{
+  "entities": {
+    "BookingRecord": {
+      "title": "BookingRecord",
+      "description": "Integrated expedition route and nearby hotel reservation created by an authenticated traveler.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase user UID owning this reservation."
+        },
+        "destinationId": {
+          "type": "string",
+          "description": "Curated destination identifier."
+        },
+        "destinationTitle": {
+          "type": "string",
+          "description": "Editorial title of the destination."
+        },
+        "destinationCategory": {
+          "type": "string",
+          "enum": ["BASE", "UAP_EXTRATERRESTRIAL", "SUPERNATURAL_MYSTERY", "TRAGIC_SOMBER"],
+          "description": "Atmosphere category key."
+        },
+        "classificationCode": {
+          "type": "string",
+          "description": "Archive classification code such as VIG-UAP-01."
+        },
+        "expeditionId": {
+          "type": "string",
+          "description": "Selected verified route expedition ID."
+        },
+        "expeditionName": {
+          "type": "string",
+          "description": "Name of the verified route expedition."
+        },
+        "hotelId": {
+          "type": "string",
+          "description": "Selected associated base hotel ID."
+        },
+        "hotelName": {
+          "type": "string",
+          "description": "Name of the associated base hotel."
+        },
+        "departureDateIso": {
+          "type": "string",
+          "description": "ISO-8601 departure date string (YYYY-MM-DD)."
+        },
+        "guestsCount": {
+          "type": "integer",
+          "description": "Number of travelers (1-8)."
+        },
+        "nightsCount": {
+          "type": "integer",
+          "description": "Number of lodging nights (1-14)."
+        },
+        "totalUsd": {
+          "type": "integer",
+          "description": "Total package cost in USD."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["CONFIRMED", "CANCELLED"],
+          "description": "Reservation lifecycle status."
+        },
+        "specialNotes": {
+          "type": "string",
+          "description": "Optional expedition or lodging requirements (omitted when null)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation and updates."
+        }
+      },
+      "required": [
+        "userId",
+        "destinationId",
+        "destinationTitle",
+        "destinationCategory",
+        "classificationCode",
+        "expeditionId",
+        "expeditionName",
+        "hotelId",
+        "hotelName",
+        "departureDateIso",
+        "guestsCount",
+        "nightsCount",
+        "totalUsd",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/bookings/{bookingId}": {
+      "schema": {
+        "$ref": "#/entities/BookingRecord"
+      },
+      "description": "User-scoped itinerary reservations combining a verified expedition route and base hotel."
+    }
+  }
+}

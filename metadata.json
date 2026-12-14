@@ -1,0 +1,6 @@
+{
+  "name": "Noctis Archive",
+  "description": "Archivo editorial y reservas de turismo oscuro: expediciones verificadas, rutas y alojamiento con atmósfera dinámica por categoría.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

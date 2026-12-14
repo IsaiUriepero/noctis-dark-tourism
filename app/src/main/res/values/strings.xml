@@ -1,0 +1,71 @@
+<resources>
+    <string name="app_name">Noctis Archive</string>
+
+    <!-- Navigation -->
+    <string name="nav_explore">Explorar</string>
+    <string name="nav_routes">Catálogo</string>
+    <string name="nav_saved">Guardados</string>
+    <string name="nav_itinerary">Reservas</string>
+
+    <!-- Masthead & Search -->
+    <string name="masthead_kicker">VIGIL // ARCHIVO EDITORIAL</string>
+    <string name="masthead_title">Noctis Archive</string>
+    <string name="search_placeholder">¿Qué enclave o estancia buscas?</string>
+    <string name="featured_section_title">Destacados del Archivo</string>
+    <string name="recommended_section_title">Estancias y Enclaves Curados</string>
+    <string name="see_all_cta">Ver catálogo</string>
+    <string name="filters_title">Filtros de Búsqueda</string>
+    <string name="apply_filters_cta">Aplicar Filtros</string>
+    <string name="reset_filters_cta">Restablecer</string>
+
+    <!-- Destination Cards & Detail -->
+    <string name="expedition_stay_label">Expedición + Estancia Base</string>
+    <string name="from_price_format">Desde $%d</string>
+    <string name="per_package_suffix">/ pack</string>
+    <string name="protocol_level_format">NIVEL %02d</string>
+    <string name="inspect_archive_cta">Examinar</string>
+    <string name="configure_booking_cta">Reservar Estancia y Ruta</string>
+    <string name="back_cd">Regresar</string>
+    <string name="dossier_section_title">Dossier de Campo</string>
+    <string name="amenities_section_title">Servicios y Protocolos Incluidos</string>
+    <string name="safety_notice_title">Protocolo Ético y Documental</string>
+    <string name="verified_routes_title">Expediciones Verificadas</string>
+    <string name="associated_hotels_title">Alojamiento Base Asociado</string>
+
+    <!-- Booking Flow -->
+    <string name="booking_screen_title">Configurar Reserva</string>
+    <string name="booking_checkin_label">ENTRADA / SALIDA</string>
+    <string name="booking_checkout_label">FIN DE ESTANCIA</string>
+    <string name="booking_guests_label">VIAJEROS</string>
+    <string name="booking_nights_label">NOCHES</string>
+    <string name="booking_step_route">01. Ruta y Protocolo de Acceso</string>
+    <string name="booking_step_hotel">02. Alojamiento Base y Traslado</string>
+    <string name="booking_breakdown_title">Desglose de Tarifa</string>
+    <string name="booking_notes_label">Observaciones de acceso o equipamiento (opcional)</string>
+    <string name="booking_confirm_cta">Confirmar Itinerario y Reserva</string>
+    <string name="booking_total_label">TOTAL DEL ITINERARIO</string>
+    <string name="booking_receipt_title">Pase de Itinerario Confirmado</string>
+    <string name="booking_receipt_subtitle">Tu expedición y alojamiento base han sido registrados y sincronizados.</string>
+    <string name="booking_view_reservations_cta">Ver en Mis Reservas</string>
+
+    <!-- Saved & Itinerary -->
+    <string name="saved_empty_title">Sin enclaves guardados</string>
+    <string name="saved_empty_body">Marca con el ícono de guardado cualquier enclave o estancia para consultarlo rápidamente antes de reservar.</string>
+    <string name="auth_gate_title">Registro de Reservas</string>
+    <string name="auth_gate_subtitle">Inicia sesión con tu cuenta de Google para gestionar tus reservas de expedición, pases digitales y estancias asociadas.</string>
+    <string name="sign_in_google_cta">Continuar con Google</string>
+    <string name="sign_out_cta">Cerrar sesión</string>
+    <string name="itinerary_empty_title">Sin reservas activas</string>
+    <string name="itinerary_empty_body">Selecciona un enclave en Explorar o un alojamiento en Catálogo para confirmar tu próximo itinerario documental.</string>
+    <string name="itinerary_explore_cta">Explorar Enclaves</string>
+    <string name="tab_active_bookings">Activas</string>
+    <string name="tab_cancelled_bookings">Anuladas</string>
+    <string name="cancel_booking_cta">Anular</string>
+    <string name="edit_notes_cta">Ajustar</string>
+    <string name="view_pass_cta">Ver Pase</string>
+    <string name="delete_record_cta">Eliminar Registro</string>
+    <string name="confirm_cancel_title">Anular reserva verificada</string>
+    <string name="confirm_cancel_body">Esta acción marcará el itinerario como anulado de forma definitiva y liberará los cupos de ruta y hotel.</string>
+    <string name="confirm_action">Confirmar</string>
+    <string name="dismiss_action">Cancelar</string>
+</resources>

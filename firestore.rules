@@ -1,0 +1,114 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidBooking(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.destinationId is string &&
+             data.destinationId.size() >= 1 &&
+             data.destinationId.size() <= 64 &&
+             data.destinationTitle is string &&
+             data.destinationTitle.size() >= 1 &&
+             data.destinationTitle.size() <= 120 &&
+             data.destinationCategory in ['BASE', 'UAP_EXTRATERRESTRIAL', 'SUPERNATURAL_MYSTERY', 'TRAGIC_SOMBER'] &&
+             data.classificationCode is string &&
+             data.classificationCode.size() >= 1 &&
+             data.classificationCode.size() <= 32 &&
+             data.expeditionId is string &&
+             data.expeditionId.size() >= 1 &&
+             data.expeditionId.size() <= 64 &&
+             data.expeditionName is string &&
+             data.expeditionName.size() >= 1 &&
+             data.expeditionName.size() <= 140 &&
+             data.hotelId is string &&
+             data.hotelId.size() >= 1 &&
+             data.hotelId.size() <= 64 &&
+             data.hotelName is string &&
+             data.hotelName.size() >= 1 &&
+             data.hotelName.size() <= 140 &&
+             data.departureDateIso is string &&
+             data.departureDateIso.size() >= 8 &&
+             data.departureDateIso.size() <= 32 &&
+             data.guestsCount is int &&
+             data.guestsCount >= 1 &&
+             data.guestsCount <= 8 &&
+             data.nightsCount is int &&
+             data.nightsCount >= 1 &&
+             data.nightsCount <= 14 &&
+             data.totalUsd is int &&
+             data.totalUsd >= 0 &&
+             data.totalUsd <= 100000 &&
+             data.status in ['CONFIRMED', 'CANCELLED'] &&
+             (!('specialNotes' in data) || (data.specialNotes is string && data.specialNotes.size() <= 300)) &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/bookings/{bookingId} {
+      allow get: if isOwner(userId) && isValidId(bookingId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(bookingId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'destinationId', 'destinationTitle', 'destinationCategory',
+                         'classificationCode', 'expeditionId', 'expeditionName',
+                         'hotelId', 'hotelName', 'departureDateIso', 'guestsCount',
+                         'nightsCount', 'totalUsd', 'status', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'destinationId', 'destinationTitle', 'destinationCategory',
+                         'classificationCode', 'expeditionId', 'expeditionName',
+                         'hotelId', 'hotelName', 'departureDateIso', 'guestsCount',
+                         'nightsCount', 'totalUsd', 'status', 'specialNotes',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().status == 'CONFIRMED' &&
+                       isValidBooking(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(bookingId) &&
+                       isValidBooking(incoming(), userId) &&
+                       existing().status == 'CONFIRMED' &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().destinationId == existing().destinationId &&
+                       (
+                         (incoming().status == 'CANCELLED' &&
+                          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])) ||
+                         (incoming().status == 'CONFIRMED' &&
+                          incoming().diff(existing()).affectedKeys().hasOnly([
+                            'specialNotes', 'guestsCount', 'nightsCount', 'totalUsd', 'departureDateIso', 'updatedAt'
+                          ]))
+                       );
+
+      allow delete: if isOwner(userId) && isValidId(bookingId);
+    }
+  }
+}
